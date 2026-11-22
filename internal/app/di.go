@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"os"
 	"time"
 
 	httpadapter "github.com/filimonq/wishlist-service/internal/adapter/in/http"
@@ -53,7 +54,10 @@ func NewDependencies(cfg *Config) (*Dependencies, error) {
 
 	server := httpadapter.NewServer(authService, wishlistService, itemService, cfg.JWTSecret, db.Ping, demo.Middleware(demoConfig))
 
-	router := server.Router(httpadapter.RequestMetrics(metrics.ObserveHTTPRequest))
+	router := server.Router(
+		httpadapter.InstanceHeaders(appVersion(), os.Getenv("POD_NAME")),
+		httpadapter.RequestMetrics(metrics.ObserveHTTPRequest),
+	)
 
 	return &Dependencies{
 		Router:  router,

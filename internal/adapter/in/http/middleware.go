@@ -14,6 +14,15 @@ const (
 	bearerPartsCount = 2
 )
 
+func InstanceHeaders(version, podName string) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		c.Header("X-App-Version", version)
+		if podName != "" {
+			c.Header("X-Pod-Name", podName)
+		}
+	}
+}
+
 func (s *Server) authMiddleware() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		header := c.GetHeader("Authorization")

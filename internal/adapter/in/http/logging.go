@@ -15,7 +15,11 @@ const ctxRequestID = "request_id"
 func requestLogging() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		start := time.Now()
-		requestID := uuid.NewString()
+		id, err := uuid.Parse(c.GetHeader("X-Request-ID"))
+		if err != nil || id == uuid.Nil {
+			id = uuid.New()
+		}
+		requestID := id.String()
 		c.Set(ctxRequestID, requestID)
 		c.Header("X-Request-ID", requestID)
 

@@ -22,7 +22,7 @@ func ConfigureLogging() {
 	})
 	slog.SetDefault(slog.New(handler).With(
 		"service.name", "wishlist-service",
-		"service.version", getEnv("APP_VERSION", "dev"),
+		"service.version", appVersion(),
 		"deployment.environment.name", getEnv("APP_ENV", "development"),
 	))
 }

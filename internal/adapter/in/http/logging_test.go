@@ -19,15 +19,16 @@ func TestRequestLogging(t *testing.T) {
 	t.Cleanup(func() { slog.SetDefault(previousLogger) })
 
 	tests := []struct {
-		name   string
-		status int
-		level  string
-		panics bool
+		name       string
+		status     int
+		level      string
+		panics     bool
+		incomingID string
 	}{
-		{name: "success", status: http.StatusOK, level: "INFO"},
+		{name: "success", status: http.StatusOK, level: "INFO", incomingID: "bcd8597f-b2bd-44b7-b880-aae78d49f80a"},
 		{name: "no content", status: http.StatusNoContent, level: "INFO"},
 		{name: "redirect", status: http.StatusFound, level: "INFO"},
-		{name: "bad request", status: http.StatusBadRequest, level: "WARN"},
+		{name: "bad request", status: http.StatusBadRequest, level: "WARN", incomingID: "private-invalid-id"},
 		{name: "unauthorized", status: http.StatusUnauthorized, level: "WARN"},
 		{name: "not found", status: http.StatusNotFound, level: "WARN"},
 		{name: "conflict", status: http.StatusConflict, level: "WARN"},
@@ -40,7 +41,7 @@ func TestRequestLogging(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			var output bytes.Buffer
 			slog.SetDefault(slog.New(slog.NewJSONHandler(&output, nil)))
-			router := NewServer(nil, nil, nil, "", nil).Router()
+			router := NewServer(nil, nil, nil, "", nil).Router(InstanceHeaders("v2", "wishlist-green-123"))
 			router.GET("/test/:token", func(c *gin.Context) {
 				if tt.panics {
 					panic("test panic")
@@ -51,11 +52,17 @@ func TestRequestLogging(t *testing.T) {
 			response := httptest.NewRecorder()
 			request := httptest.NewRequest(http.MethodGet, "/test/private-token?secret=private-query", nil)
 			request.Header.Set("Authorization", "Bearer private-authorization")
+			request.Header.Set("X-Request-ID", tt.incomingID)
 			router.ServeHTTP(response, request)
 
 			requestID := response.Header().Get("X-Request-ID")
 			_, err := uuid.Parse(requestID)
 			require.NoError(t, err)
+			if uuid.Validate(tt.incomingID) == nil {
+				require.Equal(t, tt.incomingID, requestID)
+			}
+			require.Equal(t, "v2", response.Header().Get("X-App-Version"))
+			require.Equal(t, "wishlist-green-123", response.Header().Get("X-Pod-Name"))
 			wantRecords := 1
 			if tt.panics {
 				wantRecords = 2
@@ -79,7 +86,7 @@ func TestRequestLogging(t *testing.T) {
 					require.NotEmpty(t, record["stack"])
 				}
 			}
-			for _, secret := range []string{"private-token", "private-query", "private-authorization"} {
+			for _, secret := range []string{"private-token", "private-query", "private-authorization", "private-invalid-id"} {
 				require.NotContains(t, output.String(), secret)
 			}
 		})

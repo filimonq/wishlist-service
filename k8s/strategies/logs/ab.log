@@ -1,0 +1,24 @@
+httproute.gateway.networking.k8s.io/wishlist-demo configured
+HTTPRoute generation 7 Accepted=True ResolvedRefs=True
+23:30:06 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-tg5sv group=default request_id=b79e9f2b-2d94-4b1a-8406-6f628677b0bf
+23:30:06 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-2qnfb group=default request_id=a5f4754f-6510-463c-9859-b2bd5f56cbf3
+23:30:06 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-tg5sv group=default request_id=daabdf27-a614-4738-b1b1-220b7322ff97
+23:30:06 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-tg5sv group=default request_id=840f06c6-c6d0-4c6e-ae0e-566770b2ebef
+23:30:06 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-tg5sv group=default request_id=c6de7113-ba83-498c-96b0-ea57387c489f
+23:30:06 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-2qnfb group=default request_id=f68298c4-fc02-4424-b57c-2c023f07bc0c
+23:30:07 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-tg5sv group=default request_id=4a849b84-d632-4228-b742-11fc62d51126
+23:30:07 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-2qnfb group=default request_id=0da7f6b3-0fc0-4598-8136-5974f0ca8cfc
+23:30:07 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-2qnfb group=default request_id=03c023f3-9001-464f-b8eb-69ba9e44fdfc
+23:30:07 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-tg5sv group=default request_id=3ee1b906-55ad-46fc-ad6e-e482c1e30f1c
+v1: 10/10
+23:30:07 status=200 version=v2 pod=wishlist-demo-green-b4464d69b-9mzxv group=beta request_id=94368640-c9fa-447c-a34c-8ed4f3ef16f1
+23:30:07 status=200 version=v2 pod=wishlist-demo-green-b4464d69b-jb9ct group=beta request_id=f51edc5a-8935-4098-ad09-35e1e2c57c68
+23:30:07 status=200 version=v2 pod=wishlist-demo-green-b4464d69b-jb9ct group=beta request_id=49626f5d-bcb6-4b87-8d0e-70a13a2d0612
+23:30:07 status=200 version=v2 pod=wishlist-demo-green-b4464d69b-jb9ct group=beta request_id=7d6cf30c-2509-40b0-9031-eb7da71d0956
+23:30:07 status=200 version=v2 pod=wishlist-demo-green-b4464d69b-9mzxv group=beta request_id=c010e08f-ab1b-45cf-89f8-9cce5f74e949
+23:30:07 status=200 version=v2 pod=wishlist-demo-green-b4464d69b-jb9ct group=beta request_id=dfcb0af6-a71b-4eee-8789-31f37ad4ad20
+23:30:07 status=200 version=v2 pod=wishlist-demo-green-b4464d69b-jb9ct group=beta request_id=3f129a0e-d280-48af-b8e0-d8ce468a3d94
+23:30:07 status=200 version=v2 pod=wishlist-demo-green-b4464d69b-9mzxv group=beta request_id=dc79feb0-0255-4c2b-b99d-ab3b77d73956
+23:30:07 status=200 version=v2 pod=wishlist-demo-green-b4464d69b-9mzxv group=beta request_id=37c5dfa6-8152-4aeb-b332-83e3515d70a7
+23:30:07 status=200 version=v2 pod=wishlist-demo-green-b4464d69b-jb9ct group=beta request_id=71b358f2-0be9-4141-a79a-144cf24d1a0d
+v2: 10/10

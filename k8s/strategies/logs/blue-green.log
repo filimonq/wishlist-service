@@ -1,0 +1,42 @@
+route=blue
+httproute.gateway.networking.k8s.io/wishlist-demo configured
+HTTPRoute generation 1 Accepted=True ResolvedRefs=True
+23:29:45 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-tg5sv group=default request_id=1553106d-b2f4-428e-9fae-6ec217169fce
+23:29:45 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-2qnfb group=default request_id=1136905b-051d-47fb-8bb4-61fae5d02608
+23:29:45 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-2qnfb group=default request_id=dd9ce87b-8d1f-44fd-8524-d76bf25a94c6
+23:29:45 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-2qnfb group=default request_id=a2fe1d75-26da-4ed5-9722-07295f440fbe
+23:29:45 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-tg5sv group=default request_id=d10f9fb2-4aff-4010-a7af-bc28c678b395
+23:29:45 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-tg5sv group=default request_id=06738d0a-4d8d-473b-beaa-1ab0e839860b
+23:29:45 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-2qnfb group=default request_id=ffc6d8e7-86f1-4834-aa74-4a129096e678
+23:29:45 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-2qnfb group=default request_id=795dc007-7b4e-4e0c-a756-ff5e859f1b8f
+23:29:45 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-tg5sv group=default request_id=dc554237-c949-4376-8c11-2499dc2e9e1c
+23:29:45 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-tg5sv group=default request_id=303ced24-32dd-4dfb-bb97-2978fc5a3b0d
+v1: 10/10
+route=green
+httproute.gateway.networking.k8s.io/wishlist-demo configured
+HTTPRoute generation 2 Accepted=True ResolvedRefs=True
+23:29:47 status=200 version=v2 pod=wishlist-demo-green-b4464d69b-jb9ct group=default request_id=e1a46437-f50d-4e2c-aecc-2bece7665f9a
+23:29:47 status=200 version=v2 pod=wishlist-demo-green-b4464d69b-jb9ct group=default request_id=ce0ceef9-02e3-4502-b8a8-79a709c8b727
+23:29:47 status=200 version=v2 pod=wishlist-demo-green-b4464d69b-jb9ct group=default request_id=1319276d-f794-4d33-bf28-a79c30bfc69b
+23:29:47 status=200 version=v2 pod=wishlist-demo-green-b4464d69b-jb9ct group=default request_id=3bccff99-f6da-431a-9ba2-2dc84c12b958
+23:29:47 status=200 version=v2 pod=wishlist-demo-green-b4464d69b-9mzxv group=default request_id=446726e1-8808-43cb-bff4-70e45aad5072
+23:29:47 status=200 version=v2 pod=wishlist-demo-green-b4464d69b-jb9ct group=default request_id=06afad32-679f-44f8-8051-535cba17c815
+23:29:48 status=200 version=v2 pod=wishlist-demo-green-b4464d69b-jb9ct group=default request_id=d4ca75c8-dcfb-4c26-9e55-8592f13aa85e
+23:29:48 status=200 version=v2 pod=wishlist-demo-green-b4464d69b-jb9ct group=default request_id=645b1b6c-31f6-4f5c-98c6-0add410d6730
+23:29:48 status=200 version=v2 pod=wishlist-demo-green-b4464d69b-jb9ct group=default request_id=bed7a1ff-7fdf-4fb5-83d8-40513a251cbf
+23:29:48 status=200 version=v2 pod=wishlist-demo-green-b4464d69b-9mzxv group=default request_id=70eef4c2-23f6-40ea-b761-29f1fce18056
+v2: 10/10
+route=blue
+httproute.gateway.networking.k8s.io/wishlist-demo configured
+HTTPRoute generation 3 Accepted=True ResolvedRefs=True
+23:29:50 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-2qnfb group=default request_id=fd550757-eba1-4644-9250-d1e4ff901104
+23:29:50 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-tg5sv group=default request_id=3a45deff-8f32-455c-9029-66a747ac36a0
+23:29:50 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-tg5sv group=default request_id=d5d0d346-0f0a-454a-9f36-73846f5ba14e
+23:29:50 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-tg5sv group=default request_id=753b41e7-5736-4568-8a5a-0a95f9d3dd19
+23:29:50 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-2qnfb group=default request_id=31746b4e-f2d1-4bd3-bf17-a99683170cf5
+23:29:50 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-2qnfb group=default request_id=89acb10c-429d-4d60-b82e-2dc24ba3c9b7
+23:29:50 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-tg5sv group=default request_id=f8406388-1452-4bf0-866b-e14623cf7555
+23:29:50 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-2qnfb group=default request_id=b3d8a5b5-af86-41a7-9772-ce32652a8339
+23:29:50 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-2qnfb group=default request_id=b0f40a1c-f166-4a6a-83d0-ccaad0711e44
+23:29:50 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-2qnfb group=default request_id=cf5f0181-9134-422d-ac90-9dffe441ceb0
+v1: 10/10

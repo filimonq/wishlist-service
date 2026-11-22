@@ -1,0 +1,62 @@
+httproute.gateway.networking.k8s.io/wishlist-demo configured
+deployment "wishlist-demo-blue" successfully rolled out
+01:17:42 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-mtwtb group=default request_id=f765027f-b994-4561-b295-15efb728e039
+01:17:42 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-8sk7v group=default request_id=1ac75ca1-a31f-4c0d-b3ac-65986ccdc0f8
+01:17:42 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-mtwtb group=default request_id=99a19b0d-225f-4364-9ce1-2ac9cc9556e1
+v1: 3/3
+[1] 307618
+01:17:42 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-mtwtb group=default request_id=82187f7c-8dd5-4677-bdf3-79d85adcdbac
+01:17:43 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-8sk7v group=default request_id=071732b1-c4fb-44e4-adce-b2bf6798f480
+deployment.apps/wishlist-demo-blue env updated
+Waiting for deployment "wishlist-demo-blue" rollout to finish: 1 out of 2 new replicas have been updated...
+01:17:45 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-8sk7v group=default request_id=49ab5aec-8aad-4f5f-8ae4-6a950c34f114
+01:17:46 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-mtwtb group=default request_id=67c6a02b-5647-49b0-9f73-28388dee49fd
+Waiting for deployment "wishlist-demo-blue" rollout to finish: 1 out of 2 new replicas have been updated...
+01:17:47 status=200 version=v2 pod=wishlist-demo-blue-6944469dc5-n48wr group=default request_id=340268bb-4965-47fb-9938-905313cd57e9
+01:17:48 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-mtwtb group=default request_id=8f534642-1cd2-489a-9595-861ee5c94fbd
+01:17:49 status=200 version=v2 pod=wishlist-demo-blue-6944469dc5-n48wr group=default request_id=1ade022b-0a05-4154-a589-56ec04998b22
+01:17:51 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-8sk7v group=default request_id=f260f69c-0b21-4623-a01a-7dc231dacf99
+Waiting for deployment "wishlist-demo-blue" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "wishlist-demo-blue" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "wishlist-demo-blue" rollout to finish: 1 old replicas are pending termination...
+01:17:52 status=200 version=v2 pod=wishlist-demo-blue-6944469dc5-n48wr group=default request_id=6d35f280-282f-48a4-81be-2f358e9265eb
+01:17:53 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-mtwtb group=default request_id=b07e2d12-58bf-4b60-8187-9f5ea7aed46d
+Waiting for deployment "wishlist-demo-blue" rollout to finish: 1 old replicas are pending termination...
+01:17:54 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-mtwtb group=default request_id=123c519e-83bb-4831-b6fa-24b38b098fd3
+01:17:56 status=200 version=v2 pod=wishlist-demo-blue-6944469dc5-c6sr5 group=default request_id=331f0042-11aa-4f76-bb82-47b88b4b9d46
+01:17:57 status=200 version=v2 pod=wishlist-demo-blue-6944469dc5-c6sr5 group=default request_id=3175432e-105b-4eae-8657-7ac5b370183f
+01:17:58 status=200 version=v1 pod=wishlist-demo-blue-68b8dfbc64-mtwtb group=default request_id=310be956-6505-4284-993e-24058b7a9fb7
+Waiting for deployment "wishlist-demo-blue" rollout to finish: 1 old replicas are pending termination...
+deployment "wishlist-demo-blue" successfully rolled out
+01:17:59 status=200 version=v2 pod=wishlist-demo-blue-6944469dc5-n48wr group=default request_id=36730f9b-a5c7-480e-a35e-ecbf78d5cc95
+01:18:00 status=200 version=v2 pod=wishlist-demo-blue-6944469dc5-n48wr group=default request_id=3b5915dc-1eb5-43c2-b55d-000ebfa7e8e2
+01:18:02 status=200 version=v2 pod=wishlist-demo-blue-6944469dc5-c6sr5 group=default request_id=4ab81366-81a9-440b-bfd8-105340322916
+01:18:03 status=200 version=v2 pod=wishlist-demo-blue-6944469dc5-c6sr5 group=default request_id=068f7924-bdb5-4f5a-80cc-89d0c0cfba0d
+01:18:04 status=200 version=v2 pod=wishlist-demo-blue-6944469dc5-c6sr5 group=default request_id=52f8aa18-72b7-4749-9533-3d61e3f4f841
+01:18:05 status=200 version=v2 pod=wishlist-demo-blue-6944469dc5-c6sr5 group=default request_id=23314a98-4c11-4461-bc39-1e24b8fec6ba
+01:18:06 status=200 version=v2 pod=wishlist-demo-blue-6944469dc5-c6sr5 group=default request_id=050bcbfd-52aa-4e5d-ba89-2dc83b480c2c
+01:18:08 status=200 version=v2 pod=wishlist-demo-blue-6944469dc5-c6sr5 group=default request_id=c6ac2ee0-ee1f-4524-b86d-620f50b30fbe
+01:18:09 status=200 version=v2 pod=wishlist-demo-blue-6944469dc5-c6sr5 group=default request_id=e7bd6597-7994-4d15-ba80-776ee628d97d
+01:18:10 status=200 version=v2 pod=wishlist-demo-blue-6944469dc5-c6sr5 group=default request_id=cc5dcf72-31ad-498d-9ba8-64eb689f321b
+01:18:11 status=200 version=v2 pod=wishlist-demo-blue-6944469dc5-n48wr group=default request_id=84bce221-9ae5-48a0-ae4c-75a7b966a9d0
+01:18:13 status=200 version=v2 pod=wishlist-demo-blue-6944469dc5-n48wr group=default request_id=fb0f6500-3c8c-4f48-8f59-acc140f11b80
+01:18:14 status=200 version=v2 pod=wishlist-demo-blue-6944469dc5-c6sr5 group=default request_id=d85a6904-d924-40ad-b3a2-347d5bbbe4cf
+01:18:15 status=200 version=v2 pod=wishlist-demo-blue-6944469dc5-c6sr5 group=default request_id=cea365e5-4206-456b-858e-a35c2879e124
+01:18:16 status=200 version=v2 pod=wishlist-demo-blue-6944469dc5-c6sr5 group=default request_id=a3a78d83-ec16-405a-9003-5fae5de205d7
+01:18:17 status=200 version=v2 pod=wishlist-demo-blue-6944469dc5-c6sr5 group=default request_id=76afb245-9dff-48bb-835e-da6e434c73ce
+v2: 21/30
+v1: 9/30
+[1]  + 307618 done       INTERVAL=1.2 ./traffic.sh 30
+01:18:17 status=200 version=v2 pod=wishlist-demo-blue-6944469dc5-n48wr group=default request_id=2e1862ae-9238-45d9-955f-92417258c7ac
+01:18:17 status=200 version=v2 pod=wishlist-demo-blue-6944469dc5-n48wr group=default request_id=a4b83a92-d989-47b8-b926-0b6e62032587
+01:18:18 status=200 version=v2 pod=wishlist-demo-blue-6944469dc5-c6sr5 group=default request_id=5167e645-a40b-4c82-ac3f-790d1e73c750
+v2: 3/3
+deployment.apps/wishlist-demo-blue env updated
+Waiting for deployment "wishlist-demo-blue" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "wishlist-demo-blue" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "wishlist-demo-blue" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "wishlist-demo-blue" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "wishlist-demo-blue" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "wishlist-demo-blue" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "wishlist-demo-blue" rollout to finish: 1 old replicas are pending termination...
+deployment "wishlist-demo-blue" successfully rolled out

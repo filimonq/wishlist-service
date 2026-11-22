@@ -77,3 +77,7 @@ func getEnv(key, def string) string {
 	}
 	return def
 }
+
+func appVersion() string {
+	return getEnv("APP_VERSION", "dev")
+}
