@@ -7,13 +7,6 @@ labels:
   - pairs:
       track: blue
     includeSelectors: true
-patches:
-  - target:
-      kind: Deployment
-      name: wishlist-demo
-    patch: |-
-      - op: add
-        path: /spec/template/spec/containers/0/env/-
-        value:
-          name: APP_VERSION
-          value: v1
+images:
+  - name: filimonq/wishlist-service
+    newTag: strategies-v1

@@ -8,7 +8,13 @@ spec:
     - name: wishlist-demo
       sectionName: http
   rules:
-    - backendRefs:
+    - filters:
+        - type: ResponseHeaderModifier
+          responseHeaderModifier:
+            set:
+              - name: X-Demo-Route
+                value: canary-90-10
+      backendRefs:
         - name: wishlist-demo-blue
           port: 80
           weight: 90

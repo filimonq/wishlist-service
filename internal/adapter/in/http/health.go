@@ -15,6 +15,7 @@ func (s *Server) livez(c *gin.Context) {
 }
 
 func (s *Server) readyz(c *gin.Context) {
+	c.Header("Cache-Control", "no-store")
 	ctx, cancel := context.WithTimeout(c.Request.Context(), readinessTimeout)
 	defer cancel()
 

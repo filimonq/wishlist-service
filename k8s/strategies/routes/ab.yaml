@@ -13,9 +13,21 @@ spec:
             - name: x-user-group
               type: Exact
               value: beta
+      filters:
+        - type: ResponseHeaderModifier
+          responseHeaderModifier:
+            set:
+              - name: X-Demo-Route
+                value: ab
       backendRefs:
         - name: wishlist-demo-green
           port: 80
-    - backendRefs:
+    - filters:
+        - type: ResponseHeaderModifier
+          responseHeaderModifier:
+            set:
+              - name: X-Demo-Route
+                value: ab
+      backendRefs:
         - name: wishlist-demo-blue
           port: 80

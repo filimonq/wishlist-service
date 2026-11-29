@@ -31,6 +31,10 @@ for ((i=1; i<=count; i++)); do
         echo "Нет успешного ответа Wishlist через Gateway" >&2
         exit 1
     fi
+    case $version in
+        v1|v2) ;;
+        *) echo "Неизвестная версия Wishlist: $version" >&2; exit 1 ;;
+    esac
     totals["$version"]=$(( ${totals["$version"]:-0} + 1 ))
     if [[ ${INTERVAL:-0} != 0 && $i -lt $count ]]; then sleep "$INTERVAL"; fi
 done

@@ -8,6 +8,12 @@ spec:
     - name: wishlist-demo
       sectionName: http
   rules:
-    - backendRefs:
+    - filters:
+        - type: ResponseHeaderModifier
+          responseHeaderModifier:
+            set:
+              - name: X-Demo-Route
+                value: blue
+      backendRefs:
         - name: wishlist-demo-blue
           port: 80

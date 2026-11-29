@@ -68,6 +68,9 @@ func TestHealthChecks(t *testing.T) {
 			router := NewServer(nil, nil, nil, "", tt.ping).Router()
 			response := httptest.NewRecorder()
 			router.ServeHTTP(response, httptest.NewRequest(http.MethodGet, tt.path, nil))
+			if tt.path == "/readyz" {
+				require.Equal(t, "no-store", response.Header().Get("Cache-Control"))
+			}
 			require.Equal(t, tt.wantStatus, response.Code)
 			require.JSONEq(t, tt.wantBody, response.Body.String())
 		})

@@ -38,10 +38,27 @@ spec:
               containerPort: 8080
             - name: metrics
               containerPort: 9090
-          envFrom:
-            - configMapRef:
-                name: wishlist-config
           env:
+            - name: APP_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: wishlist-config
+                  key: APP_ENV
+            - name: HTTP_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: wishlist-config
+                  key: HTTP_PORT
+            - name: METRICS_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: wishlist-config
+                  key: METRICS_PORT
+            - name: GIN_MODE
+              valueFrom:
+                configMapKeyRef:
+                  name: wishlist-config
+                  key: GIN_MODE
             - name: POD_NAME
               valueFrom:
                 fieldRef:

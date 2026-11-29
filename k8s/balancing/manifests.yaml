@@ -1,0 +1,316 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    track: blue
+  name: wishlist-demo-blue
+  namespace: wishlist
+spec:
+  ports:
+  - name: http
+    port: 80
+    targetPort: http
+  selector:
+    app: wishlist-demo
+    track: blue
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    track: blue
+  name: wishlist-demo-blue
+  namespace: wishlist
+spec:
+  minReadySeconds: 5
+  replicas: 2
+  selector:
+    matchLabels:
+      app: wishlist-demo
+      track: blue
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        prometheus.io/path: /metrics
+        prometheus.io/port: "9090"
+        prometheus.io/scrape: "true"
+      labels:
+        app: wishlist-demo
+        track: blue
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: APP_ENV
+          valueFrom:
+            configMapKeyRef:
+              key: APP_ENV
+              name: wishlist-config
+        - name: HTTP_PORT
+          valueFrom:
+            configMapKeyRef:
+              key: HTTP_PORT
+              name: wishlist-config
+        - name: METRICS_PORT
+          valueFrom:
+            configMapKeyRef:
+              key: METRICS_PORT
+              name: wishlist-config
+        - name: GIN_MODE
+          valueFrom:
+            configMapKeyRef:
+              key: GIN_MODE
+              name: wishlist-config
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: DB_CONN
+          valueFrom:
+            secretKeyRef:
+              key: DB_CONN
+              name: wishlist-secrets
+        - name: JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              key: JWT_SECRET
+              name: wishlist-secrets
+        image: filimonq/wishlist-service:strategies-v1
+        imagePullPolicy: Never
+        livenessProbe:
+          httpGet:
+            path: /livez
+            port: http
+          periodSeconds: 10
+        name: wishlist-service
+        ports:
+        - containerPort: 8080
+          name: http
+        - containerPort: 9090
+          name: metrics
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: http
+          periodSeconds: 5
+          timeoutSeconds: 2
+        resources:
+          limits:
+            cpu: 500m
+            memory: 128Mi
+          requests:
+            cpu: 100m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        startupProbe:
+          failureThreshold: 30
+          httpGet:
+            path: /livez
+            port: http
+          periodSeconds: 2
+      securityContext:
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+      terminationGracePeriodSeconds: 15
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    track: green
+  name: wishlist-demo-green
+  namespace: wishlist
+spec:
+  ports:
+  - name: http
+    port: 80
+    targetPort: http
+  selector:
+    app: wishlist-demo
+    track: green
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    track: green
+  name: wishlist-demo-green
+  namespace: wishlist
+spec:
+  minReadySeconds: 5
+  replicas: 2
+  selector:
+    matchLabels:
+      app: wishlist-demo
+      track: green
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        prometheus.io/path: /metrics
+        prometheus.io/port: "9090"
+        prometheus.io/scrape: "true"
+      labels:
+        app: wishlist-demo
+        track: green
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: APP_ENV
+          valueFrom:
+            configMapKeyRef:
+              key: APP_ENV
+              name: wishlist-config
+        - name: HTTP_PORT
+          valueFrom:
+            configMapKeyRef:
+              key: HTTP_PORT
+              name: wishlist-config
+        - name: METRICS_PORT
+          valueFrom:
+            configMapKeyRef:
+              key: METRICS_PORT
+              name: wishlist-config
+        - name: GIN_MODE
+          valueFrom:
+            configMapKeyRef:
+              key: GIN_MODE
+              name: wishlist-config
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: DB_CONN
+          valueFrom:
+            secretKeyRef:
+              key: DB_CONN
+              name: wishlist-secrets
+        - name: JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              key: JWT_SECRET
+              name: wishlist-secrets
+        image: filimonq/wishlist-service:strategies-v2
+        imagePullPolicy: Never
+        livenessProbe:
+          httpGet:
+            path: /livez
+            port: http
+          periodSeconds: 10
+        name: wishlist-service
+        ports:
+        - containerPort: 8080
+          name: http
+        - containerPort: 9090
+          name: metrics
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: http
+          periodSeconds: 5
+          timeoutSeconds: 2
+        resources:
+          limits:
+            cpu: 500m
+            memory: 128Mi
+          requests:
+            cpu: 100m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        startupProbe:
+          failureThreshold: 30
+          httpGet:
+            path: /livez
+            port: http
+          periodSeconds: 2
+      securityContext:
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+      terminationGracePeriodSeconds: 15
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: GatewayClass
+metadata:
+  name: wishlist-envoy
+spec:
+  controllerName: gateway.envoyproxy.io/gatewayclass-controller
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: EnvoyProxy
+metadata:
+  name: wishlist-demo
+  namespace: wishlist
+spec:
+  provider:
+    type: Kubernetes
+    kubernetes:
+      envoyService:
+        type: ClusterIP
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: wishlist-demo
+  namespace: wishlist
+spec:
+  gatewayClassName: wishlist-envoy
+  infrastructure:
+    parametersRef:
+      group: gateway.envoyproxy.io
+      kind: EnvoyProxy
+      name: wishlist-demo
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+      allowedRoutes:
+        namespaces:
+          from: Same
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: wishlist-demo
+  namespace: wishlist
+spec:
+  parentRefs:
+    - name: wishlist-demo
+      sectionName: http
+  rules:
+    - filters:
+        - type: ResponseHeaderModifier
+          responseHeaderModifier:
+            set:
+              - name: X-Demo-Route
+                value: canary-90-10
+      backendRefs:
+        - name: wishlist-demo-blue
+          port: 80
+          weight: 90
+        - name: wishlist-demo-green
+          port: 80
+          weight: 10

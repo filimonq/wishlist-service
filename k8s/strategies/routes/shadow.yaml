@@ -18,6 +18,11 @@ spec:
             type: PathPrefix
             value: /api/v1/public
       filters:
+        - type: ResponseHeaderModifier
+          responseHeaderModifier:
+            set:
+              - name: X-Demo-Route
+                value: shadow
         - type: RequestMirror
           requestMirror:
             backendRef:
@@ -26,6 +31,12 @@ spec:
       backendRefs:
         - name: wishlist-demo-blue
           port: 80
-    - backendRefs:
+    - filters:
+        - type: ResponseHeaderModifier
+          responseHeaderModifier:
+            set:
+              - name: X-Demo-Route
+                value: shadow
+      backendRefs:
         - name: wishlist-demo-blue
           port: 80
