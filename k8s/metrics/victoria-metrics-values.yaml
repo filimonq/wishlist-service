@@ -8,7 +8,7 @@ server:
   fullnameOverride: victoria-metrics
   mode: statefulSet
   replicaCount: 1
-  retentionPeriod: 7d
+  retentionPeriod: 8d
 
   persistentVolume:
     enabled: true

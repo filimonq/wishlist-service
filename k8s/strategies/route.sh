@@ -6,7 +6,7 @@ case ${1:-} in
     blue|green|ab|shadow|canary-90-10|canary-50-50|canary-0-100) route=$1 ;;
     *) echo "Использование: $0 blue|green|ab|shadow|canary-90-10|canary-50-50|canary-0-100" >&2; exit 2 ;;
 esac
-k=(kubectl --context=sre -n wishlist --request-timeout=5s)
+k=(kubectl --context="${KUBE_CONTEXT:-sre}" -n wishlist --request-timeout=5s)
 generation=$("${k[@]}" apply -f "routes/$route.yaml" -o jsonpath='{.metadata.generation}')
 url=${DEMO_URL:-http://127.0.0.1:8888/}
 deadline=$((SECONDS + 60))

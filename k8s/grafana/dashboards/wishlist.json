@@ -1401,6 +1401,298 @@
           "sort": "desc"
         }
       }
+    },
+    {
+      "id": 24,
+      "type": "row",
+      "title": "Недельный SLA · цель 99,5%",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 46,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "id": 25,
+      "title": "SLA · оценка за 7 дней",
+      "type": "gauge",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoria-metrics"
+      },
+      "description": "Хорошие минуты за последние 7 дней / 10080 ожидаемых минут × 100. Цель 99,5%. Пропуски остаются в знаменателе. До накопления полной недели результат занижен: смотрите число учтённых минут. increase даёт приближённый учёт. Это консервативная оценка: отсутствие данных не подтверждает реальный отказ приложения.",
+      "gridPos": {
+        "x": 0,
+        "y": 47,
+        "w": 6,
+        "h": 5
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "victoria-metrics"
+          },
+          "editorMode": "code",
+          "expr": "100 * clamp_max((sum(increase(wishlist_probe_minutes_total{namespace=\"wishlist\", app=\"wishlist-prober\", result=\"good\"}[7d])) or vector(0)), 10080) / 10080",
+          "legendFormat": "",
+          "range": false,
+          "instant": true,
+          "refId": "A",
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "noValue": "нет данных",
+          "color": {
+            "mode": "thresholds"
+          },
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 99.5
+              }
+            ]
+          },
+          "decimals": 2,
+          "max": 100
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": true,
+        "showThresholdMarkers": true
+      }
+    },
+    {
+      "id": 26,
+      "title": "Осталось бюджета · минуты",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoria-metrics"
+      },
+      "description": "При цели 99,5% за 7 дней допустимо 50,4 плохой минуты. Из них вычитаются 10080 минус хорошие минуты. Пропуски наблюдения расходуют бюджет; до полной недели значение обычно 0. Это оценка, а не подтверждённый простой. Если бюджет превышен, показан 0.",
+      "gridPos": {
+        "x": 6,
+        "y": 47,
+        "w": 6,
+        "h": 5
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "victoria-metrics"
+          },
+          "editorMode": "code",
+          "expr": "clamp_min(50.4 - (10080 - clamp_max((sum(increase(wishlist_probe_minutes_total{namespace=\"wishlist\", app=\"wishlist-prober\", result=\"good\"}[7d])) or vector(0)), 10080)), 0)",
+          "legendFormat": "",
+          "range": false,
+          "instant": true,
+          "refId": "A",
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: мин",
+          "noValue": "нет данных",
+          "color": {
+            "mode": "thresholds"
+          },
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 0.01
+              }
+            ]
+          },
+          "decimals": 2,
+          "max": 50.4
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 27,
+      "title": "Burn rate · последние 5 минут",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoria-metrics"
+      },
+      "description": "Доля плохих или пропущенных минут за 5 минут / допустимая доля 0,005. 1× означает расход с допустимой скоростью, 10× — в десять раз быстрее. Пока окно не заполнено, оценка завышена. Это минутный SLA пробера, он отличается от запросных SLO API. Это консервативная оценка: отсутствие данных не подтверждает реальный отказ приложения.",
+      "gridPos": {
+        "x": 12,
+        "y": 47,
+        "w": 6,
+        "h": 5
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "victoria-metrics"
+          },
+          "editorMode": "code",
+          "expr": "clamp_min(1 - clamp_max((sum(increase(wishlist_probe_minutes_total{namespace=\"wishlist\", app=\"wishlist-prober\", result=\"good\"}[5m])) or vector(0)) / 5, 1), 0) / 0.005",
+          "legendFormat": "",
+          "range": false,
+          "instant": true,
+          "refId": "A",
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: ×",
+          "noValue": "нет данных",
+          "color": {
+            "mode": "thresholds"
+          },
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 10
+              }
+            ]
+          },
+          "decimals": 2,
+          "max": 200
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 28,
+      "title": "Учтено минут · из 10080",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "victoria-metrics"
+      },
+      "description": "Число завершённых минут пробера, учтённых по counter за 7 дней. Потеря истории, остановка пробера или пропущенные сбросы могут снизить полноту. Если counter продолжает работать, пропуск отдельных scrape обычно сохраняет прирост при следующем сборе. Низкое число после запуска объясняет низкую недельную оценку. increase приближённый, наблюдаемые сбросы счётчика учитываются.",
+      "gridPos": {
+        "x": 18,
+        "y": 47,
+        "w": 6,
+        "h": 5
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "victoria-metrics"
+          },
+          "editorMode": "code",
+          "expr": "clamp_max((sum(increase(wishlist_probe_minutes_total{namespace=\"wishlist\", app=\"wishlist-prober\", result=~\"good|bad\"}[7d])) or vector(0)), 10080)",
+          "legendFormat": "",
+          "range": false,
+          "instant": true,
+          "refId": "A",
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "нет данных",
+          "color": {
+            "mode": "thresholds"
+          },
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "orange",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 10080
+              }
+            ]
+          },
+          "decimals": 2,
+          "max": 10080
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
     }
   ]
 }

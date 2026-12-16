@@ -12,7 +12,7 @@
 
 ## VictoriaMetrics
 
-VictoriaMetrics хранит метрики. Здесь один экземпляр, диск 2 GiB, хранение 7 дней, порт `8428`.
+VictoriaMetrics хранит метрики. Здесь один экземпляр, диск 2 GiB, хранение 8 дней (сутки запаса для недельного SLA), порт `8428`.
 
 Используется официальный чарт `victoria-metrics-single` версии `0.49.0`. Версия VictoriaMetrics задаётся самим чартом — `v1.154.0`. Настройки для minikube находятся в `victoria-metrics-values.yaml`.
 

@@ -2,7 +2,7 @@
 
 ```bash
 cd "$(git rev-parse --show-toplevel)/k8s/strategies"
-k() { kubectl --context=sre -n wishlist "$@"; }
+k() { kubectl --context="${KUBE_CONTEXT:-sre}" -n wishlist "$@"; }
 k get deploy wishlist-demo-blue wishlist-demo-green
 ./route.sh blue
 k set image deploy/wishlist-demo-blue wishlist-service=filimonq/wishlist-service:strategies-v1

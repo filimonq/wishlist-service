@@ -156,8 +156,8 @@
     {
       "id": 10,
       "type": "stat",
-      "title": "Current fetch data",
-      "description": "Накопленное число извлечённых строк, не объём данных в байтах.",
+      "title": "Полученные строки · за период",
+      "description": "Прирост счётчика строк за выбранный вверху дашборда период. Сбросы учитывает increase. Это число строк, не байты.",
       "gridPos": {
         "h": 2,
         "w": 4,
@@ -175,7 +175,7 @@
             "uid": "victoria-metrics"
           },
           "editorMode": "code",
-          "expr": "sum(pg_stat_database_tup_fetched{namespace=\"wishlist\", app=\"wishlist-postgres\", datname=~\"${datname:regex}\", instance=~\"${instance:regex}\"})",
+          "expr": "sum(increase(pg_stat_database_tup_fetched{namespace=\"wishlist\", app=\"wishlist-postgres\", datname=~\"${datname:regex}\", instance=~\"${instance:regex}\"}[$__range]))",
           "legendFormat": "",
           "refId": "A",
           "range": false,
@@ -210,8 +210,8 @@
     {
       "id": 11,
       "type": "stat",
-      "title": "Current insert data",
-      "description": "",
+      "title": "Вставленные строки · за период",
+      "description": "Прирост счётчика строк за выбранный вверху дашборда период. Сбросы учитывает increase. Это число строк, не байты.",
       "gridPos": {
         "h": 2,
         "w": 4,
@@ -229,7 +229,7 @@
             "uid": "victoria-metrics"
           },
           "editorMode": "code",
-          "expr": "sum(pg_stat_database_tup_inserted{namespace=\"wishlist\", app=\"wishlist-postgres\", datname=~\"${datname:regex}\", instance=~\"${instance:regex}\"})",
+          "expr": "sum(increase(pg_stat_database_tup_inserted{namespace=\"wishlist\", app=\"wishlist-postgres\", datname=~\"${datname:regex}\", instance=~\"${instance:regex}\"}[$__range]))",
           "legendFormat": "",
           "refId": "A",
           "range": false,
@@ -264,8 +264,8 @@
     {
       "id": 12,
       "type": "stat",
-      "title": "Current update data",
-      "description": "",
+      "title": "Обновлённые строки · за период",
+      "description": "Прирост счётчика строк за выбранный вверху дашборда период. Сбросы учитывает increase. Это число строк, не байты.",
       "gridPos": {
         "h": 2,
         "w": 4,
@@ -283,7 +283,7 @@
             "uid": "victoria-metrics"
           },
           "editorMode": "code",
-          "expr": "sum(pg_stat_database_tup_updated{namespace=\"wishlist\", app=\"wishlist-postgres\", datname=~\"${datname:regex}\", instance=~\"${instance:regex}\"})",
+          "expr": "sum(increase(pg_stat_database_tup_updated{namespace=\"wishlist\", app=\"wishlist-postgres\", datname=~\"${datname:regex}\", instance=~\"${instance:regex}\"}[$__range]))",
           "legendFormat": "",
           "refId": "A",
           "range": false,
@@ -1120,7 +1120,7 @@
     {
       "id": 60,
       "type": "timeseries",
-      "title": "Transactions",
+      "title": "Транзакции /с",
       "description": "",
       "gridPos": {
         "h": 7,
@@ -1139,7 +1139,7 @@
             "uid": "victoria-metrics"
           },
           "editorMode": "code",
-          "expr": "irate(pg_stat_database_xact_commit{namespace=\"wishlist\", app=\"wishlist-postgres\", instance=~\"${instance:regex}\", datname=~\"${datname:regex}\"}[$__rate_interval])",
+          "expr": "rate(pg_stat_database_xact_commit{namespace=\"wishlist\", app=\"wishlist-postgres\", instance=~\"${instance:regex}\", datname=~\"${datname:regex}\"}[$__rate_interval])",
           "legendFormat": "{{datname}} commits",
           "refId": "A",
           "range": true,
@@ -1152,7 +1152,7 @@
             "uid": "victoria-metrics"
           },
           "editorMode": "code",
-          "expr": "irate(pg_stat_database_xact_rollback{namespace=\"wishlist\", app=\"wishlist-postgres\", instance=~\"${instance:regex}\", datname=~\"${datname:regex}\"}[$__rate_interval])",
+          "expr": "rate(pg_stat_database_xact_rollback{namespace=\"wishlist\", app=\"wishlist-postgres\", instance=~\"${instance:regex}\", datname=~\"${datname:regex}\"}[$__rate_interval])",
           "legendFormat": "{{datname}} rollbacks",
           "refId": "B",
           "range": true,
@@ -1162,7 +1162,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "short",
+          "unit": "ops",
           "min": 0,
           "noValue": "нет данных",
           "color": {
@@ -1192,8 +1192,8 @@
     {
       "id": 8,
       "type": "timeseries",
-      "title": "Update data",
-      "description": "",
+      "title": "Обновлённые строки /с",
+      "description": "Скорость изменения счётчика строк по каждой БД. rate учитывает сбросы при перезапусках или сбросе статистики.",
       "gridPos": {
         "h": 7,
         "w": 8,
@@ -1211,7 +1211,7 @@
             "uid": "victoria-metrics"
           },
           "editorMode": "code",
-          "expr": "pg_stat_database_tup_updated{namespace=\"wishlist\", app=\"wishlist-postgres\", datname=~\"${datname:regex}\", instance=~\"${instance:regex}\"}",
+          "expr": "rate(pg_stat_database_tup_updated{namespace=\"wishlist\", app=\"wishlist-postgres\", datname=~\"${datname:regex}\", instance=~\"${instance:regex}\"}[$__rate_interval])",
           "legendFormat": "{{datname}}",
           "refId": "A",
           "range": true,
@@ -1221,7 +1221,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "short",
+          "unit": "suffix: строк/с",
           "min": 0,
           "noValue": "нет данных",
           "color": {
@@ -1251,8 +1251,8 @@
     {
       "id": 5,
       "type": "timeseries",
-      "title": "Fetch data (SELECT)",
-      "description": "",
+      "title": "Полученные строки /с",
+      "description": "Скорость изменения счётчика строк по каждой БД. rate учитывает сбросы при перезапусках или сбросе статистики.",
       "gridPos": {
         "h": 7,
         "w": 8,
@@ -1270,7 +1270,7 @@
             "uid": "victoria-metrics"
           },
           "editorMode": "code",
-          "expr": "pg_stat_database_tup_fetched{namespace=\"wishlist\", app=\"wishlist-postgres\", datname=~\"${datname:regex}\", instance=~\"${instance:regex}\"}",
+          "expr": "rate(pg_stat_database_tup_fetched{namespace=\"wishlist\", app=\"wishlist-postgres\", datname=~\"${datname:regex}\", instance=~\"${instance:regex}\"}[$__rate_interval])",
           "legendFormat": "{{datname}}",
           "refId": "A",
           "range": true,
@@ -1280,7 +1280,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "short",
+          "unit": "suffix: строк/с",
           "min": 0,
           "noValue": "нет данных",
           "color": {
@@ -1310,8 +1310,8 @@
     {
       "id": 6,
       "type": "timeseries",
-      "title": "Insert data",
-      "description": "",
+      "title": "Вставленные строки /с",
+      "description": "Скорость изменения счётчика строк по каждой БД. rate учитывает сбросы при перезапусках или сбросе статистики.",
       "gridPos": {
         "h": 7,
         "w": 8,
@@ -1329,7 +1329,7 @@
             "uid": "victoria-metrics"
           },
           "editorMode": "code",
-          "expr": "pg_stat_database_tup_inserted{namespace=\"wishlist\", app=\"wishlist-postgres\", datname=~\"${datname:regex}\", instance=~\"${instance:regex}\"}",
+          "expr": "rate(pg_stat_database_tup_inserted{namespace=\"wishlist\", app=\"wishlist-postgres\", datname=~\"${datname:regex}\", instance=~\"${instance:regex}\"}[$__rate_interval])",
           "legendFormat": "{{datname}}",
           "refId": "A",
           "range": true,
@@ -1339,7 +1339,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "short",
+          "unit": "suffix: строк/с",
           "min": 0,
           "noValue": "нет данных",
           "color": {
@@ -1428,8 +1428,8 @@
     {
       "id": 14,
       "type": "timeseries",
-      "title": "Return data",
-      "description": "",
+      "title": "Прочитанные строки /с",
+      "description": "Скорость изменения счётчика строк по каждой БД. rate учитывает сбросы при перезапусках или сбросе статистики.",
       "gridPos": {
         "h": 7,
         "w": 8,
@@ -1447,7 +1447,7 @@
             "uid": "victoria-metrics"
           },
           "editorMode": "code",
-          "expr": "pg_stat_database_tup_returned{namespace=\"wishlist\", app=\"wishlist-postgres\", datname=~\"${datname:regex}\", instance=~\"${instance:regex}\"}",
+          "expr": "rate(pg_stat_database_tup_returned{namespace=\"wishlist\", app=\"wishlist-postgres\", datname=~\"${datname:regex}\", instance=~\"${instance:regex}\"}[$__rate_interval])",
           "legendFormat": "{{datname}}",
           "refId": "A",
           "range": true,
@@ -1457,7 +1457,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "short",
+          "unit": "suffix: строк/с",
           "min": 0,
           "noValue": "нет данных",
           "color": {
@@ -1546,8 +1546,8 @@
     {
       "id": 7,
       "type": "timeseries",
-      "title": "Delete data",
-      "description": "",
+      "title": "Удалённые строки /с",
+      "description": "Скорость изменения счётчика строк по каждой БД. rate учитывает сбросы при перезапусках или сбросе статистики.",
       "gridPos": {
         "h": 7,
         "w": 8,
@@ -1565,7 +1565,7 @@
             "uid": "victoria-metrics"
           },
           "editorMode": "code",
-          "expr": "pg_stat_database_tup_deleted{namespace=\"wishlist\", app=\"wishlist-postgres\", datname=~\"${datname:regex}\", instance=~\"${instance:regex}\"}",
+          "expr": "rate(pg_stat_database_tup_deleted{namespace=\"wishlist\", app=\"wishlist-postgres\", datname=~\"${datname:regex}\", instance=~\"${instance:regex}\"}[$__rate_interval])",
           "legendFormat": "{{datname}}",
           "refId": "A",
           "range": true,
@@ -1575,7 +1575,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "short",
+          "unit": "suffix: строк/с",
           "min": 0,
           "noValue": "нет данных",
           "color": {
@@ -1606,7 +1606,7 @@
       "id": 62,
       "type": "timeseries",
       "title": "Cache Hit Rate",
-      "description": "",
+      "description": "Доля попаданий в shared buffers за окно rate. При отсутствии чтений значение не определено. Кеш ОС отдельно здесь не учитывается.",
       "gridPos": {
         "h": 7,
         "w": 8,
@@ -1624,7 +1624,7 @@
             "uid": "victoria-metrics"
           },
           "editorMode": "code",
-          "expr": "pg_stat_database_blks_hit{namespace=\"wishlist\", app=\"wishlist-postgres\", instance=~\"${instance:regex}\", datname=~\"${datname:regex}\"} / (pg_stat_database_blks_read{namespace=\"wishlist\", app=\"wishlist-postgres\", instance=~\"${instance:regex}\", datname=~\"${datname:regex}\"} + pg_stat_database_blks_hit{namespace=\"wishlist\", app=\"wishlist-postgres\", instance=~\"${instance:regex}\", datname=~\"${datname:regex}\"})",
+          "expr": "rate(pg_stat_database_blks_hit{namespace=\"wishlist\", app=\"wishlist-postgres\", instance=~\"${instance:regex}\", datname=~\"${datname:regex}\"}[$__rate_interval]) / (rate(pg_stat_database_blks_read{namespace=\"wishlist\", app=\"wishlist-postgres\", instance=~\"${instance:regex}\", datname=~\"${datname:regex}\"}[$__rate_interval]) + rate(pg_stat_database_blks_hit{namespace=\"wishlist\", app=\"wishlist-postgres\", instance=~\"${instance:regex}\", datname=~\"${datname:regex}\"}[$__rate_interval]))",
           "legendFormat": "{{ datname }}",
           "refId": "A",
           "range": true,
@@ -1665,7 +1665,7 @@
     {
       "id": 64,
       "type": "timeseries",
-      "title": "Buffers (bgwriter)",
+      "title": "Bgwriter · буферы /с",
       "description": "В PostgreSQL 18 в pg_stat_bgwriter остались buffers_alloc и buffers_clean. Старые checkpoint/backend-метрики из шаблона удалены.",
       "gridPos": {
         "h": 7,
@@ -1684,7 +1684,7 @@
             "uid": "victoria-metrics"
           },
           "editorMode": "code",
-          "expr": "irate(pg_stat_bgwriter_buffers_alloc_total{namespace=\"wishlist\", app=\"wishlist-postgres\", instance=~\"${instance:regex}\"}[$__rate_interval])",
+          "expr": "rate(pg_stat_bgwriter_buffers_alloc_total{namespace=\"wishlist\", app=\"wishlist-postgres\", instance=~\"${instance:regex}\"}[$__rate_interval])",
           "legendFormat": "buffers_alloc",
           "refId": "B",
           "range": true,
@@ -1697,7 +1697,7 @@
             "uid": "victoria-metrics"
           },
           "editorMode": "code",
-          "expr": "irate(pg_stat_bgwriter_buffers_clean_total{namespace=\"wishlist\", app=\"wishlist-postgres\", instance=~\"${instance:regex}\"}[$__rate_interval])",
+          "expr": "rate(pg_stat_bgwriter_buffers_clean_total{namespace=\"wishlist\", app=\"wishlist-postgres\", instance=~\"${instance:regex}\"}[$__rate_interval])",
           "legendFormat": "buffers_clean",
           "refId": "E",
           "range": true,
@@ -1707,7 +1707,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "short",
+          "unit": "suffix: буферов/с",
           "min": 0,
           "noValue": "нет данных",
           "color": {
@@ -1737,7 +1737,7 @@
     {
       "id": 66,
       "type": "timeseries",
-      "title": "Conflicts/Deadlocks",
+      "title": "Конфликты и deadlocks /с",
       "description": "",
       "gridPos": {
         "h": 7,
@@ -1756,7 +1756,7 @@
             "uid": "victoria-metrics"
           },
           "editorMode": "code",
-          "expr": "irate(pg_stat_database_conflicts{namespace=\"wishlist\", app=\"wishlist-postgres\", instance=~\"${instance:regex}\", datname=~\"${datname:regex}\"}[$__rate_interval])",
+          "expr": "rate(pg_stat_database_conflicts{namespace=\"wishlist\", app=\"wishlist-postgres\", instance=~\"${instance:regex}\", datname=~\"${datname:regex}\"}[$__rate_interval])",
           "legendFormat": "{{datname}} conflicts",
           "refId": "A",
           "range": true,
@@ -1769,7 +1769,7 @@
             "uid": "victoria-metrics"
           },
           "editorMode": "code",
-          "expr": "irate(pg_stat_database_deadlocks{namespace=\"wishlist\", app=\"wishlist-postgres\", instance=~\"${instance:regex}\", datname=~\"${datname:regex}\"}[$__rate_interval])",
+          "expr": "rate(pg_stat_database_deadlocks{namespace=\"wishlist\", app=\"wishlist-postgres\", instance=~\"${instance:regex}\", datname=~\"${datname:regex}\"}[$__rate_interval])",
           "legendFormat": "{{datname}} deadlocks",
           "refId": "B",
           "range": true,
@@ -1779,7 +1779,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "short",
+          "unit": "ops",
           "min": 0,
           "noValue": "нет данных",
           "color": {
@@ -1809,8 +1809,8 @@
     {
       "id": 68,
       "type": "timeseries",
-      "title": "Temp File (Bytes)",
-      "description": "Total amount of data written to temporary files by queries in this database. All temporary files are counted, regardless of why the temporary file was created, and regardless of the log_temp_files setting.",
+      "title": "Временные файлы · запись байт/с",
+      "description": "Скорость записи данных во временные файлы запросов. rate учитывает сбросы счётчика.",
       "gridPos": {
         "h": 7,
         "w": 8,
@@ -1828,7 +1828,7 @@
             "uid": "victoria-metrics"
           },
           "editorMode": "code",
-          "expr": "irate(pg_stat_database_temp_bytes{namespace=\"wishlist\", app=\"wishlist-postgres\", instance=~\"${instance:regex}\", datname=~\"${datname:regex}\"}[$__rate_interval])",
+          "expr": "rate(pg_stat_database_temp_bytes{namespace=\"wishlist\", app=\"wishlist-postgres\", instance=~\"${instance:regex}\", datname=~\"${datname:regex}\"}[$__rate_interval])",
           "legendFormat": "{{datname}}",
           "refId": "A",
           "range": true,
@@ -1838,7 +1838,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "bytes",
+          "unit": "Bps",
           "min": 0,
           "noValue": "нет данных",
           "color": {

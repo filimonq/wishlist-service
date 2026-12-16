@@ -14,7 +14,7 @@ build() {
     expected_id=$(docker image inspect --format '{{.Id}}' "$image")
     docker image save "$image" | (
         local docker_env
-        docker_env=$(minikube -p sre docker-env --shell bash)
+        docker_env=$(minikube -p "${MINIKUBE_PROFILE:-sre}" docker-env --shell bash)
         eval "$docker_env"
         docker image load
         if [[ $(docker image inspect --format '{{.Id}}' "$image") != "$expected_id" ]]; then

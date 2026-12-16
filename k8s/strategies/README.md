@@ -6,6 +6,8 @@
 
 Нужны Git с историей проекта, Docker, minikube, kubectl, Helm, curl и jq. Команды выполняются из корня репозитория. Для нового кластера сначала пройдите шаги 1–4 базовой инструкции: они создают профиль `sre`, настройки приложения, Secret, PostgreSQL и схему БД. [Запуск Wishlist в minikube](../README.md)
 
+Скрипты используют контекст `sre`, а сборка загружает образы в профиль minikube `sre`. Для другого окружения задайте `KUBE_CONTEXT` и `MINIKUBE_PROFILE`. Манифесты создают ресурсы в namespace `wishlist`.
+
 Соберите и загрузите оба образа в профиль:
 
 ```bash
@@ -44,9 +46,11 @@ kubectl --context=sre -n envoy-gateway-system port-forward "$proxy" 8888:80
 
 ```bash
 cd k8s/strategies
-k() { kubectl --context=sre -n wishlist "$@"; }
+k() { kubectl --context="${KUBE_CONTEXT:-sre}" -n wishlist "$@"; }
 ./route.sh blue && ./traffic.sh 1
 ```
+
+Например, `KUBE_CONTEXT=staging ./route.sh canary-90-10` применит маршрут в контексте `staging`. `DEMO_URL` должен вести к Envoy этого же кластера.
 
 ### Rolling
 

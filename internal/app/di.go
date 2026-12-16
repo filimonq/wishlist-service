@@ -55,6 +55,7 @@ func NewDependencies(cfg *Config) (*Dependencies, error) {
 	server := httpadapter.NewServer(authService, wishlistService, itemService, cfg.JWTSecret, db.Ping, demo.Middleware(demoConfig))
 
 	router := server.Router(
+		httpadapter.RedactErrors(cfg.RedactError),
 		httpadapter.InstanceHeaders(appVersion(), os.Getenv("POD_NAME")),
 		httpadapter.RequestMetrics(metrics.ObserveHTTPRequest),
 	)

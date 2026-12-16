@@ -11,7 +11,7 @@ id=$(sed -n 's/.*request_id=//p' <<< "$reply")
 for track in blue green; do
     deadline=$((SECONDS + 30))
     while true; do
-        logs=$(kubectl --context=sre -n wishlist logs -l "app=wishlist-demo,track=$track" \
+        logs=$(kubectl --context="${KUBE_CONTEXT:-sre}" -n wishlist logs -l "app=wishlist-demo,track=$track" \
             --prefix --since=2m --tail=-1 --request-timeout=5s)
         if grep -F "$id" <<< "$logs"; then break; fi
         if ((SECONDS >= deadline)); then
